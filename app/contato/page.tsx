@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -13,49 +12,50 @@ export default function Contato() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F3F0E8] text-[#292B27]">
-
+    <main className="min-h-screen overflow-x-hidden bg-[#F3F0E8] text-[#292B27]">
       {/* CABEÇALHO */}
-      <header className="flex flex-col gap-6 border-b border-[#292B27]/15 px-8 py-6 md:flex-row md:items-center md:justify-between md:px-16">
-        <Link href="/" className="text-xl tracking-[0.2em]">
-          ATELIER <span className="text-[#606B4C]">27</span>
-        </Link>
+      <header className="border-b border-[#292B27]/15 px-5 py-6 sm:px-8 md:px-16">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="w-fit text-xl tracking-[0.2em]">
+            ATELIER <span className="text-[#606B4C]">27</span>
+          </Link>
 
-        <nav className="flex flex-wrap gap-5 text-[9px] tracking-widest uppercase md:gap-8">
-          <Link href="/" className="hover:text-[#606B4C]">Início</Link>
-          <Link href="/escritorio" className="hover:text-[#606B4C]">O escritório</Link>
-          <Link href="/servicos" className="hover:text-[#606B4C]">Serviços</Link>
-          <Link href="/projetos" className="hover:text-[#606B4C]">Projetos</Link>
-          <Link href="/diario" className="hover:text-[#606B4C]">Diário</Link>
+          <span className="text-[10px] tracking-[0.2em] text-[#606B4C]">
+            CONTATO
+          </span>
+        </div>
+
+        <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-[9px] tracking-widest uppercase sm:gap-x-7 md:mt-5">
+          <Link href="/" className="transition hover:text-[#606B4C]">Início</Link>
+          <Link href="/escritorio" className="transition hover:text-[#606B4C]">O escritório</Link>
+          <Link href="/servicos" className="transition hover:text-[#606B4C]">Serviços</Link>
+          <Link href="/projetos" className="transition hover:text-[#606B4C]">Projetos</Link>
+          <Link href="/diario" className="transition hover:text-[#606B4C]">Diário</Link>
         </nav>
-
-        <span className="text-[10px] tracking-[0.2em] text-[#606B4C]">
-          CONTATO
-        </span>
       </header>
 
       {/* CONTEÚDO */}
-      <section className="px-8 py-20 md:px-16 lg:px-24">
-        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="px-5 py-14 sm:px-8 sm:py-16 md:px-16 md:py-20 lg:px-24">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
 
           {/* APRESENTAÇÃO */}
           <div>
-            <p className="mb-8 text-[10px] tracking-[0.3em] text-[#606B4C]">
+            <p className="mb-7 text-[9px] tracking-[0.3em] text-[#606B4C] sm:mb-8 sm:text-[10px]">
               VAMOS CONVERSAR?
             </p>
 
-            <h1 className="font-serif text-6xl leading-[1.08] md:text-8xl">
+            <h1 className="max-w-xl font-serif text-5xl leading-[1.08] sm:text-6xl md:text-7xl lg:text-8xl">
               Toda boa ideia começa com uma{" "}
               <span className="italic text-[#606B4C]">conversa.</span>
             </h1>
 
-            <p className="mt-8 max-w-md text-sm leading-7 text-[#77766B]">
+            <p className="mt-7 max-w-md text-sm leading-7 text-[#77766B] sm:mt-8">
               Tem um projeto em mente? Quer transformar um espaço ou começar
               algo novo? Conte um pouco sobre sua ideia. Estamos prontos para
               ouvir.
             </p>
 
-            <div className="mt-16 border-t border-[#292B27]/20 pt-8">
+            <div className="mt-12 border-t border-[#292B27]/20 pt-7 sm:mt-16 sm:pt-8">
               <p className="text-[9px] tracking-[0.25em] text-[#606B4C]">
                 ATELIER 27
               </p>
@@ -69,17 +69,16 @@ export default function Contato() {
           </div>
 
           {/* FORMULÁRIO */}
-          <div className="bg-white/60 p-7 md:p-12">
-
+          <div className="bg-white/60 p-5 sm:p-8 md:p-12">
             {enviado ? (
-              <div className="flex min-h-[550px] flex-col justify-center">
-                <span className="text-5xl text-[#606B4C]">✓</span>
+              <div className="flex min-h-[420px] flex-col justify-center sm:min-h-[550px]">
+                <span className="text-4xl text-[#606B4C] sm:text-5xl">✓</span>
 
-                <p className="mt-10 text-[10px] tracking-[0.25em] text-[#606B4C]">
+                <p className="mt-8 text-[9px] tracking-[0.25em] text-[#606B4C] sm:mt-10 sm:text-[10px]">
                   ATELIER 27 / MENSAGEM REGISTRADA
                 </p>
 
-                <h2 className="mt-5 font-serif text-4xl leading-tight md:text-5xl">
+                <h2 className="mt-5 font-serif text-3xl leading-tight sm:text-4xl md:text-5xl">
                   Obrigado por compartilhar sua ideia.
                 </h2>
 
@@ -90,20 +89,21 @@ export default function Contato() {
                 </p>
 
                 <button
+                  type="button"
                   onClick={() => setEnviado(false)}
-                  className="mt-12 w-fit border-b border-[#606B4C] pb-2 text-[10px] tracking-[0.2em] hover:text-[#606B4C]"
+                  className="mt-10 w-fit border-b border-[#606B4C] pb-2 text-[9px] tracking-[0.2em] transition hover:text-[#606B4C] sm:mt-12 sm:text-[10px]"
                 >
-                  ENVIAR OUTRA MENSAGEM ↗
+                  ENVIAR OUTRA MENSAGEM
                 </button>
               </div>
             ) : (
               <>
-                <div className="mb-10">
-                  <p className="text-[10px] tracking-[0.25em] text-[#606B4C]">
+                <div className="mb-8 sm:mb-10">
+                  <p className="text-[9px] tracking-[0.25em] text-[#606B4C] sm:text-[10px]">
                     FORMULÁRIO DE CONTATO
                   </p>
 
-                  <h2 className="mt-3 font-serif text-3xl">
+                  <h2 className="mt-3 font-serif text-2xl sm:text-3xl">
                     Escreva para nós.
                   </h2>
 
@@ -112,10 +112,9 @@ export default function Contato() {
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-8">
-
+                <form onSubmit={handleSubmit} className="space-y-7 sm:space-y-8">
                   <div>
-                    <label className="mb-3 block text-[10px] tracking-[0.2em]">
+                    <label className="mb-3 block text-[9px] tracking-[0.2em] sm:text-[10px]">
                       NOME COMPLETO *
                     </label>
                     <input
@@ -127,9 +126,9 @@ export default function Contato() {
                     />
                   </div>
 
-                  <div className="grid gap-8 md:grid-cols-2">
+                  <div className="grid gap-7 sm:grid-cols-2 sm:gap-8">
                     <div>
-                      <label className="mb-3 block text-[10px] tracking-[0.2em]">
+                      <label className="mb-3 block text-[9px] tracking-[0.2em] sm:text-[10px]">
                         E-MAIL *
                       </label>
                       <input
@@ -142,7 +141,7 @@ export default function Contato() {
                     </div>
 
                     <div>
-                      <label className="mb-3 block text-[10px] tracking-[0.2em]">
+                      <label className="mb-3 block text-[9px] tracking-[0.2em] sm:text-[10px]">
                         TELEFONE
                       </label>
                       <input
@@ -155,7 +154,7 @@ export default function Contato() {
                   </div>
 
                   <div>
-                    <label className="mb-3 block text-[10px] tracking-[0.2em]">
+                    <label className="mb-3 block text-[9px] tracking-[0.2em] sm:text-[10px]">
                       ASSUNTO *
                     </label>
                     <select
@@ -176,7 +175,7 @@ export default function Contato() {
                   </div>
 
                   <div>
-                    <label className="mb-3 block text-[10px] tracking-[0.2em]">
+                    <label className="mb-3 block text-[9px] tracking-[0.2em] sm:text-[10px]">
                       SUA MENSAGEM *
                     </label>
                     <textarea
@@ -190,13 +189,12 @@ export default function Contato() {
 
                   <button
                     type="submit"
-                    className="flex w-full items-center justify-between bg-[#606B4C] px-7 py-5 text-[10px] tracking-[0.2em] text-white transition hover:bg-[#4C573B]"
+                    className="w-full bg-[#606B4C] px-6 py-5 text-[9px] tracking-[0.2em] text-white transition hover:bg-[#4C573B] sm:px-7 sm:text-[10px]"
                   >
                     ENVIAR MENSAGEM
-                    <span className="text-lg">↗</span>
                   </button>
 
-                  <p className="text-[10px] leading-5 text-[#999487]">
+                  <p className="text-[9px] leading-5 text-[#999487] sm:text-[10px]">
                     * Campos obrigatórios. Esta é uma demonstração
                     interativa do formulário.
                   </p>
@@ -208,11 +206,11 @@ export default function Contato() {
       </section>
 
       {/* RODAPÉ */}
-      <footer className="border-t border-[#292B27]/15 px-8 py-7 text-[9px] tracking-[0.2em] text-[#827B6B] md:px-16">
-        <div className="flex flex-col justify-between gap-8 md:flex-row">
+      <footer className="border-t border-[#292B27]/15 px-5 py-7 sm:px-8 md:px-16">
+        <div className="flex flex-col justify-between gap-6 text-[8px] tracking-[0.2em] text-[#827B6B] sm:text-[9px] md:flex-row md:gap-8">
           <span>© 2026 ATELIER 27</span>
 
-          <div className="flex flex-wrap gap-6">
+          <div className="flex flex-wrap gap-x-5 gap-y-3 sm:gap-6">
             <Link href="/">Início</Link>
             <Link href="/escritorio">O escritório</Link>
             <Link href="/servicos">Serviços</Link>
@@ -223,7 +221,6 @@ export default function Contato() {
           <span>ARCHITECTURE WITH IDENTITY.</span>
         </div>
       </footer>
-
     </main>
   );
 }
